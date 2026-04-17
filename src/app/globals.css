@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand: #3d1f0a;
+  --brand-hover: #5a2e10;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: #f5f4f2;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d1cfc9;
+  border-radius: 3px;
+}
+
+/* Toast animation */
+@keyframes slideInRight {
+  from { transform: translateX(110%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+.toast-enter {
+  animation: slideInRight 0.25s ease forwards;
+}
+.toast-exit {
+  animation: fadeOut 0.3s ease forwards;
+}
+
+/* Modal backdrop */
+@keyframes backdropIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(-12px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0)     scale(1); }
+}
+.backdrop-in { animation: backdropIn 0.2s ease forwards; }
+.modal-in    { animation: modalIn    0.2s ease forwards; }

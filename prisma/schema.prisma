@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model Incident {
+  id               String           @id @default(auto()) @map("_id") @db.ObjectId
+  machineName      String
+  machineCode      String
+  motivo           String
+  description      String
+  typeOfOccurrence TypeOfOccurrence
+  severity         Severity
+  status           Status           @default(Em_aberto)
+  departamento     String
+  machineStopped   Boolean          @default(false)
+  createdAt        DateTime         @default(now())
+  finishedAt       DateTime?
+}
+
+enum TypeOfOccurrence {
+  Preventiva
+  Corretiva
+  Planejada
+}
+
+enum Severity {
+  Alta
+  Media
+  Baixa
+}
+
+enum Status {
+  Em_aberto
+  Em_andamento
+  Concluido
+}
